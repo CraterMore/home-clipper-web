@@ -1,0 +1,27 @@
+<main>
+  <h1>Properties</h1>
+  <div class="property-list">
+    @if (properties$ | async; as properties) {
+    @for (property of properties; track property.id) {
+    <div class="property-card">
+      @if (property.imageUrl) {
+      <img [src]="property.imageUrl" [alt]="property.title || 'Property Image'" />
+      }
+      <div class="property-details">
+        <h2>{{ property.title || 'Untitled Property' }}</h2>
+        <p class="price">{{ property.price | currency }}</p>
+        <p class="address">{{ property.address }}</p>
+        @if (property.description) {
+        <p class="description">{{ property.description }}</p>
+        }
+      </div>
+    </div>
+    } @empty {
+    <p>No properties found.</p>
+    }
+    } @else {
+    <p>Loading properties...</p>
+    }
+  </div>
+</main>
+<router-outlet />
